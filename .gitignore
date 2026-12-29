@@ -1,0 +1,11 @@
+# Bí mật: không bao giờ đưa lên GitHub
+.env
+
+# Dữ liệu tải về, xem README để biết nguồn
+data/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.vscode/
+.idea/

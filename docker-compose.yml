@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Chưa đặt mật khẩu trong .env}
+    ports:
+      # cổng trên máy bạn : cổng trong container; 127.0.0.1 = máy khác không vào được
+      - "127.0.0.1:${DB_PORT}:5432"
+    volumes:
+      # dữ liệu nằm ở volume nên xóa container vẫn còn
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
